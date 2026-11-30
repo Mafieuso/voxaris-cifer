@@ -51,3 +51,21 @@ function appliquer() {
 }
 btn.onclick = () => { actif = !actif; localStorage.setItem('fx', actif ? 'on' : 'off'); appliquer(); };
 appliquer();
+
+// ambiance (musique et lumière) selon la partie que l'on lit
+const parties = $$('[data-mood]');
+let humeur = '';
+function ambiancer() {
+  let m = 'cendre';
+  parties.forEach(p => { if (p.getBoundingClientRect().top < innerHeight * .55) m = p.dataset.mood; });
+  if (m === humeur) return;
+  humeur = m;
+  document.body.dataset.humeur = m;
+  Musique.ambiance(m);
+}
+addEventListener('scroll', ambiancer, { passive: true });
+ambiancer();
+
+// bandeaux : le dessin se trace à l'arrivée
+$$('.bandeau path, .bandeau circle').forEach(el => el.setAttribute('pathLength', '1'));
+$$('.bandeau, .yeux').forEach(el => io.observe(el));

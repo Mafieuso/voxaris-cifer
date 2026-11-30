@@ -77,3 +77,61 @@ body.nofx #fx{display:none}body.nofx *{animation:none!important;transition:none!
   nav.open{display:flex}
 }
 @media(max-width:760px){body{font-size:1.12rem}.grille,.duo{grid-template-columns:1fr}.fiche{margin:70px 10px 0}th,td{padding:8px 6px;font-size:.95rem}}
+
+/* ---------- porte d'entrée ---------- */
+body.ferme{overflow:hidden}
+#porte{position:fixed;inset:0;z-index:60;display:grid;place-items:center;text-align:center;padding:24px;background:radial-gradient(ellipse at 30% 40%,#1c1a26,#050407 60%),#050407;transition:opacity .8s ease,transform .9s ease}
+#porte.part{opacity:0;transform:scale(1.06);pointer-events:none}
+#porte h2{font:900 clamp(1.9rem,6vw,3.6rem)/1.25 'Cinzel Decorative',serif;color:#fff;margin:14px 0 34px;text-shadow:0 0 40px rgba(255,122,51,.45)}
+#porte h2 em{font-style:italic;font-family:'Cormorant Garamond',serif;color:var(--mut);font-size:.6em}
+#porte .btn{background:none;cursor:pointer;display:block;margin:0 auto 14px}
+.lien{background:none;border:0;color:var(--mut);font:italic 500 1.05rem 'Cormorant Garamond',serif;text-decoration:underline;cursor:pointer}
+.lien:hover{color:#fff}
+/* ---------- lecteur ---------- */
+#lecteur{position:fixed;right:14px;bottom:14px;z-index:25;display:flex;align-items:center;gap:8px;padding:7px 14px 7px 8px;border:1px solid var(--ligne);border-radius:99px;background:rgba(10,8,13,.92);backdrop-filter:blur(8px);box-shadow:0 10px 30px #000a}
+#lecteur button{width:32px;height:32px;border-radius:50%;border:1px solid var(--ligne);background:#16111a;color:#fff;cursor:pointer;font-size:.8rem}
+#lecteur button:hover{border-color:var(--braise)}
+#vol{--p:50%;width:96px;height:4px;appearance:none;-webkit-appearance:none;border-radius:9px;background:linear-gradient(90deg,var(--braise) var(--p),#2c2431 var(--p));cursor:pointer}
+#vol::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 10px var(--braise)}
+#vol::-moz-range-thumb{width:14px;height:14px;border:0;border-radius:50%;background:#fff}
+.egal{display:flex;align-items:flex-end;gap:2px;height:16px;width:18px}
+.egal i{flex:1;height:3px;background:var(--braise);border-radius:2px}
+#lecteur.joue .egal i{animation:egal 1.1s ease-in-out infinite}
+.egal i:nth-child(2){animation-delay:-.4s!important}.egal i:nth-child(3){animation-delay:-.7s!important}.egal i:nth-child(4){animation-delay:-.2s!important}
+@keyframes egal{50%{height:16px}}
+footer{padding-bottom:80px}
+/* ---------- lumière selon la partie ---------- */
+#voile{position:fixed;inset:0;z-index:0;pointer-events:none;transition:background-color 1.6s ease,box-shadow 1.6s ease;box-shadow:inset 0 0 180px 20px rgba(150,155,180,.13)}
+body[data-humeur="braise"] #voile{box-shadow:inset 0 0 220px 40px rgba(255,110,30,.2)}
+body[data-humeur="eteint"] #voile{background-color:rgba(0,0,0,.45);box-shadow:inset 0 0 260px 90px rgba(70,40,130,.35)}
+/* ---------- bandeaux de chapitre ---------- */
+.bandeau{width:min(100%,640px);margin:0 auto 26px}
+.bandeau svg{display:block;width:100%;fill:none;stroke:var(--cendre);stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round}
+.bandeau .fin{opacity:.45}.bandeau .acc{stroke:var(--braise)}.bandeau .plein{fill:rgba(255,122,51,.22)}
+.bandeau .vide{stroke:#fff}.bandeau .vide.plein{fill:#060508}
+.b-demon .acc,.b-brisure .acc{stroke:var(--noir)}.b-demon .plein.acc,.b-brisure .plein.acc{fill:rgba(141,107,216,.3)}
+.b-merydvia svg,.b-neige .acc{filter:drop-shadow(0 0 14px rgba(255,122,51,.55))}.b-demon svg,.b-brisure svg{filter:drop-shadow(0 0 14px rgba(141,107,216,.6))}
+.bandeau path,.bandeau circle{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.4s ease}
+.bandeau.vu path,.bandeau.vu circle{stroke-dashoffset:0}
+.livre>.num{text-align:center}.livre>h2{text-align:center}
+.livre>h2::after,.arts>h2::after,.temps>h2::after,.epilogue h2::after{content:"✦";display:block;font-size:.9rem;color:var(--braise);margin-top:14px;letter-spacing:0;text-shadow:0 0 12px var(--braise)}
+.livre{position:relative}
+.livre:not(#prologue)::before{content:"";display:block;width:1px;height:90px;margin:-50px auto 30px;background:linear-gradient(transparent,var(--braise),transparent)}
+blockquote{position:relative;border-radius:0 16px 16px 0}
+blockquote::before{content:"“";position:absolute;right:16px;top:-18px;font:900 4.5rem 'Cinzel Decorative',serif;color:rgba(255,255,255,.1)}
+.hero blockquote::before,.epilogue blockquote::before{content:none}
+.fiche,.art{transition:transform .35s ease,box-shadow .35s ease}
+.art:hover{transform:translateY(-4px);box-shadow:0 20px 50px #000a}
+/* ---------- les yeux ---------- */
+.yeux{display:block;width:min(100%,330px);margin:0 auto 24px;overflow:visible}
+.yeux .paupiere{fill:#0b0709;stroke:#fff3;stroke-width:1.5}
+.yeux .jaune .iris{fill:#ffd23f;filter:drop-shadow(0 0 12px #ffc400)}
+.yeux .violet .iris{fill:#a45cff;filter:drop-shadow(0 0 12px #8a2be2)}
+.yeux .pupille{fill:#07040a}.yeux .reflet{fill:#fff;opacity:.85}
+.yeux g{transform-box:view-box}
+.yeux .iris,.yeux .pupille,.yeux .reflet,.yeux .paupiere{transform-box:fill-box;transform-origin:center;animation:cligne 6s infinite}
+@keyframes cligne{0%,94%,100%{transform:scaleY(1)}96.5%{transform:scaleY(.06)}}
+body.nofx .bandeau path,body.nofx .bandeau circle{stroke-dashoffset:0}
+body.nofx #porte{transition:none}
+@media(prefers-reduced-motion:reduce){.bandeau path,.bandeau circle{stroke-dashoffset:0}}
+@media(max-width:560px){#lecteur{right:8px;bottom:8px;gap:6px}#vol{width:78px}.egal{display:none}}
