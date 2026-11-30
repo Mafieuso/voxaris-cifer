@@ -135,3 +135,4 @@ body.nofx .bandeau path,body.nofx .bandeau circle{stroke-dashoffset:0}
 body.nofx #porte{transition:none}
 @media(prefers-reduced-motion:reduce){.bandeau path,.bandeau circle{stroke-dashoffset:0}}
 @media(max-width:560px){#lecteur{right:8px;bottom:8px;gap:6px}#vol{width:78px}.egal{display:none}}
+#lecteur .scene{position:absolute;right:6px;bottom:calc(100% + 6px);max-width:calc(100vw - 24px);padding:3px 12px;border:1px solid var(--ligne);border-radius:99px;background:rgba(10,8,13,.92);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-style:italic;font-size:.9rem;color:#e9dccb}

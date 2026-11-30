@@ -52,7 +52,7 @@ function appliquer() {
 btn.onclick = () => { actif = !actif; localStorage.setItem('fx', actif ? 'on' : 'off'); appliquer(); };
 appliquer();
 
-// ambiance (musique et lumière) selon la partie que l'on lit
+// lumière selon la partie que l'on lit
 const parties = $$('[data-mood]');
 let humeur = '';
 function ambiancer() {
@@ -61,9 +61,19 @@ function ambiancer() {
   if (m === humeur) return;
   humeur = m;
   document.body.dataset.humeur = m;
-  Musique.ambiance(m);
 }
 addEventListener('scroll', ambiancer, { passive: true });
+
+// musique selon le moment que l'on lit : le dernier repère passé donne la scène
+const reperes = $$('[data-scene]');
+function mettreEnScene() {
+  let scene = 'ouverture';
+  reperes.forEach(r => { if (r.getBoundingClientRect().top < innerHeight * .6) scene = r.dataset.scene; });
+  Musique.ambiance(scene);
+}
+addEventListener('scroll', mettreEnScene, { passive: true });
+addEventListener('resize', mettreEnScene);
+mettreEnScene();
 ambiancer();
 
 // bandeaux : le dessin se trace à l'arrivée
